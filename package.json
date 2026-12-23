@@ -1,0 +1,39 @@
+{
+  "name": "prepkit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:web": "npm run dev -w @prepkit/web",
+    "build": "npm run build -w @prepkit/web",
+    "preview": "npm run preview -w @prepkit/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "pipeline": "npm run start -w @prepkit/pipeline",
+    "dev:api": "npm run dev -w @prepkit/api",
+    "start:api": "npm run start -w @prepkit/api",
+    "seed": "npm run seed -w @prepkit/api",
+    "test:mechanics": "tsx --test packages/shared/test/mechanics.test.ts",
+    "verify:content": "npm run verify:content -w @prepkit/api",
+    "smoke:api": "npm run smoke -w @prepkit/api",
+    "test:api": "npm run test -w @prepkit/api",
+    "build:packs": "npm run build:packs -w @prepkit/api",
+    "build:api": "npm run build -w @prepkit/api",
+    "build:web": "npm run build -w @prepkit/web",
+    "build:all": "npm run build:api && npm run build:web",
+    "db:migrate": "sh -c 'for f in supabase/migrations/*.sql; do psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f \"$f\" || exit 1; done'"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@nestjs/platform-express": "^11.2.14"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

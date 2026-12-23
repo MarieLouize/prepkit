@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PrepKit">
+  <rect width="512" height="512" rx="112" fill="#123524" />
+  <path d="M150 360V152h70v208z" fill="#E3EFDF" />
+  <path d="M256 360V152h96a104 104 0 0 1 0 208zm66-66h30a38 38 0 0 0 0-76h-30z" fill="#97C47F" />
+  <circle cx="392" cy="150" r="30" fill="#F2D98A" stroke="#1D4A32" stroke-width="12" />
+</svg>

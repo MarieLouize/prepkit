@@ -1,0 +1,32 @@
+{
+  "name": "@prepkit/api",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "node --import tsx --watch src/main.ts",
+    "start": "node --import tsx src/main.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "seed": "node --import tsx src/scripts/seed.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "verify:content": "node --import tsx src/scripts/verify-content.ts",
+    "smoke": "node --import tsx src/scripts/smoke.ts",
+    "build:packs": "node --import tsx src/scripts/build-packs.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.2.14",
+    "@nestjs/core": "^11.2.14",
+    "@nestjs/platform-express": "^11.2.14",
+    "@prepkit/shared": "*",
+    "@supabase/supabase-js": "2.45.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "@nestjs/throttler": "^6.8.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
