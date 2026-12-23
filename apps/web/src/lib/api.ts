@@ -1,7 +1,10 @@
 import type { AttemptMode } from '@prepkit/shared'
 import { supabase } from './supabase'
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/$/, '')
+const configuredApiUrl = import.meta.env.VITE_API_URL
+const API_URL = (
+  configuredApiUrl ?? (import.meta.env.DEV ? 'http://localhost:4000' : '')
+).replace(/\/$/, '')
 
 export class ApiError extends Error {
   status: number

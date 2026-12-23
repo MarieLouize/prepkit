@@ -53,7 +53,7 @@ export function getConfig(): AppConfig {
   if (!supabaseUrl || !supabaseServiceRoleKey) {
     throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required')
   }
-  const port = Number(process.env.PORT ?? 4000)
+  const port = Number(process.env.PORT ?? 3000)
   const corsOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:5173')
     .split(',')
     .map((item) => item.trim())
@@ -63,7 +63,7 @@ export function getConfig(): AppConfig {
   return {
     supabaseUrl,
     supabaseServiceRoleKey,
-    port: Number.isFinite(port) ? port : 4000,
+    port: Number.isFinite(port) ? port : 3000,
     corsOrigins,
     nodeEnv,
     docsEnabled,

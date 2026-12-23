@@ -2,11 +2,35 @@
 
 ## Topology
 
-- **Web/PWA:** Cloudflare Pages (Vite build output `apps/web/dist`)
-- **API:** Render Web Service (`render.yaml`)
+- **Option A (single project, recommended here):** Vercel Services (`vercel.json`) deploys `apps/web` and `apps/api` together on one domain.
+- **Option B:** Cloudflare Pages (`apps/web/dist`) + Render API (`render.yaml`).
 - **Database/Auth/Storage:** Supabase
 - **Payments:** Paystack
 - **CI:** GitHub Actions (`.github/workflows/ci.yml`)
+
+
+## Vercel Services deployment
+
+1. Push the repo with `vercel.json` to GitHub and import `MarieLouize/prepkit` into Vercel.
+2. Let the framework preset stay **Services** (configured by `vercel.json`):
+   - `api`: root `apps/api`, framework `nestjs`
+   - `web`: root `apps/web`, framework `vite`
+   - Public routing: `/v1/*` → API service, everything else → web service.
+3. Add project environment variables for both services:
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+   - `VITE_API_URL` — leave unset/empty so the web app calls same-origin `/v1/*`, which Vercel rewrites to the API service
+   - `CORS_ORIGINS=https://<vercel-domain>` (comma-separated for custom domains/previews)
+   - `FRONTEND_URL=https://<vercel-domain>`
+   - `PAYSTACK_SECRET_KEY`, `PAYSTACK_BASE_URL=https://api.paystack.co` if billing is enabled
+   - `ENABLE_DOCS=false`
+4. Supabase Auth redirects:
+   - `https://<vercel-domain>/auth/callback`
+   - `https://<vercel-domain>/reset-password`
+5. Paystack webhook: `https://<vercel-domain>/v1/payments/paystack/webhook`.
+6. Deploy and check `https://<vercel-domain>/v1/health/ready`.
 
 ## 1. Supabase
 
@@ -53,7 +77,7 @@ Paystack webhook URL: `https://<api-domain>/v1/payments/paystack/webhook`.
 - Environment variables:
   - `VITE_SUPABASE_URL`
   - `VITE_SUPABASE_ANON_KEY`
-  - `VITE_API_URL=https://<api-domain>`
+  - `VITE_API_URL=https://<api-domain>` (or leave unset for Vercel Services same-origin routing)
 
 `apps/web/public/_redirects` provides SPA fallback and `_headers` sets asset caching.
 
